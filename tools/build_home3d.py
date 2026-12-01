@@ -77,13 +77,15 @@ SPECS = [
     ("Your data", "Yours", "Delete your account and data any time, from the app"),
     ("Health numbers", "Estimates", "Never a diagnosis, never medical advice"),
 ]
-FREE = ["All running: GPS, 3D map, replay and race plans", "Health insights for this week and last week",
-        "Monk, Vibes and guided breathing", "Food diary, barcode and water, plus 1 AI food scan a day",
-        "About half the workouts and 3 plans", "Sweat Stories, groups and invites"]
-PRO = ["Every workout and plan", "Insights for month, 3 months and year", "Unlimited AI food scans",
-       "Ask Coach", "Create friend challenges", "Gym progress charts"]
+FREE = ["Every workout and plan, with the 3D coach",
+        "All running: GPS, 3D map, replay and race plans",
+        "Health insights for week, month, 3 months and year",
+        "Food diary, barcode, water and AI food scan",
+        "Ask Coach, friend challenges and gym progress charts",
+        "Monk, Vibes and guided breathing",
+        "Sweat Stories, groups and invites"]
 FAQ = [
-    ("Is Stryka free?", "You can try every feature free for 7 days from install, with no card needed. After that, keep the free plan or subscribe to Stryka Premium in the app. Prices are shown clearly before you pay."),
+    ("Is Stryka free?", "Yes. Everything in Stryka is free right now: every workout and plan, Ask Coach, Insights and AI food scan. No card needed and no ads."),
     ("Does Stryka work with my watch?", "On Android, Stryka reads steps, sleep, heart rate, HRV and workouts from Health Connect, with your permission. You can also log them yourself. The iPhone version, with Apple Health, is coming soon."),
     ("Do I need gym equipment?", "No. Pick home or no-equipment plans and Stryka only shows exercises you can do with what you have."),
     ("Is Stryka medical advice?", "No. Stryka is a wellness app. Readiness, calories and other numbers are estimates and not medical advice."),
@@ -121,7 +123,7 @@ def build():
     faq = "".join(f'<details class="rv"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
     out = (t.replace("__MARK_TRANSFORM__", m.group(1)).replace("__MARK_D__", m.group(2)).replace("__PLAY_ICON__", play_icon)
             .replace("__PLAY__", PLAY).replace("__CHAPTERS__", "\n".join(chs)).replace("__SPECS__", specs)
-            .replace("__FREE__", li(FREE)).replace("__PRO__", li(PRO)).replace("__FAQ__", faq).replace("__WALL__", wall))
+            .replace("__FREE__", li(FREE)).replace("__FAQ__", faq).replace("__WALL__", wall))
     with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
     # /rise/ was Stryka's page: send it to the new home (store listings and old links keep working)

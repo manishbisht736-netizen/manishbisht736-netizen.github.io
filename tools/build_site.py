@@ -81,7 +81,7 @@ APPS = [
                 "Health numbers are labelled as estimates", "Delete your account and data any time from the app"],
                "rise-2"),
         faq=[
-            ("Is Stryka free?", "You can try every feature free for 7 days from install, with no card needed. After that, keep the free plan (all running, this week's and last week's insights, Monk, Vibes and breathing stay free) or subscribe to Stryka Premium in the app. Prices are shown clearly before you pay."),
+            ("Is Stryka free?", "Yes. Everything in Stryka is free right now: every workout and plan, Ask Coach, Insights and AI food scan. No card needed and no ads."),
             ("Does Stryka work with my watch?", "Yes. On Android, Stryka reads steps, sleep, heart rate, HRV and workouts from Health Connect, with your permission. You can also log them yourself. The iPhone version, with Apple Health, is coming soon."),
             ("Do I need gym equipment?", "No. Pick home or no-equipment plans and Stryka only shows exercises you can do with what you have."),
             ("Is Stryka medical advice?", "No. Stryka is a wellness app. Calories, health score and other numbers are estimates and not medical advice."),
