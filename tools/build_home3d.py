@@ -17,6 +17,7 @@ SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = os.path.join(SITE, "tools", "home3d")
 e = html.escape
 PLAY = "https://play.google.com/store/apps/details?id=com.buddhabytes.rise"
+APPLE = "https://apps.apple.com/app/id6820459121"
 IMG, VID, CARDS = "assets/img/apps/rise", "assets/video/stryka", "assets/img/stryka-cards"
 
 # (index label, title, text, spec label, spec value, screen, clip or None, phone side)
@@ -86,7 +87,7 @@ FREE = ["Every workout and plan, with the 3D coach",
         "Sweat Stories, groups and invites"]
 FAQ = [
     ("Is Stryka free?", "Yes. Everything in Stryka is free right now: every workout and plan, Ask Coach, Insights and AI food scan. No card needed and no ads."),
-    ("Does Stryka work with my watch?", "On Android, Stryka reads steps, sleep, heart rate, HRV and workouts from Health Connect, with your permission. You can also log them yourself. The iPhone version, with Apple Health, is coming soon."),
+    ("Does Stryka work with my watch?", "On Android, Stryka reads steps, sleep, heart rate, HRV and workouts from Health Connect, with your permission. You can also log them yourself. On iPhone, Stryka reads them from Apple Health."),
     ("Do I need gym equipment?", "No. Pick home or no-equipment plans and Stryka only shows exercises you can do with what you have."),
     ("Is Stryka medical advice?", "No. Stryka is a wellness app. Readiness, calories and other numbers are estimates and not medical advice."),
     ("Can I delete my data?", "Yes. Delete your account and data any time from the app, or follow the steps on our delete-data page."),
@@ -97,6 +98,7 @@ def build():
     t = open(os.path.join(H, "index.template.html"), encoding="utf-8").read()
     mark = open(os.path.join(SITE, "assets", "img", "stryka-mark.svg"), encoding="utf-8").read()
     m = re.search(r'<path transform="([^"]+)"[^>]*\sd="([^"]+)"', mark)
+    apple_icon = open(os.path.join(SITE, "assets", "icons", "apple-logo.svg"), encoding="utf-8").read().strip().replace("<svg ", '<svg class="ic" aria-hidden="true" ', 1)
     play_icon = open(os.path.join(SITE, "assets", "icons", "google-play-logo.svg"), encoding="utf-8").read().replace("<svg ", '<svg class="ic" aria-hidden="true" ', 1)
     chs = []
     def fig(v, k, lab):
@@ -122,7 +124,7 @@ def build():
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
     faq = "".join(f'<details class="rv"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
     out = (t.replace("__MARK_TRANSFORM__", m.group(1)).replace("__MARK_D__", m.group(2)).replace("__PLAY_ICON__", play_icon)
-            .replace("__PLAY__", PLAY).replace("__CHAPTERS__", "\n".join(chs)).replace("__SPECS__", specs)
+            .replace("__PLAY__", PLAY).replace("__APPLE_ICON__", apple_icon).replace("__APPLE__", APPLE).replace("__CHAPTERS__", "\n".join(chs)).replace("__SPECS__", specs)
             .replace("__FREE__", li(FREE)).replace("__FAQ__", faq).replace("__WALL__", wall))
     with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(out)

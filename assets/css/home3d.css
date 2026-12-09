@@ -147,6 +147,7 @@ h2{font-size:clamp(2.6rem,6.6vw,6.4rem)}
 .final{padding:120px 0 140px;text-align:center}
 .giant{font-size:clamp(4rem,15vw,15rem);line-height:.85;margin-bottom:44px}
 .final .meta{margin-top:24px}
+.final .stores{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .foot{border-top:1px solid var(--line);padding:40px 0 48px;background:rgba(5,9,9,.9)}
 .foot .wrap{display:grid;gap:18px}
 .foot div{display:flex;align-items:center;gap:12px;font-weight:700}
